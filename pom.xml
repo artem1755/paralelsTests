@@ -1,0 +1,66 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>ru.sberdevices</groupId>
+  <artifactId>parallelsApiTests</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>parallelsApiTests</name>
+  <url>http://maven.apache.org</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <surefire.version>3.5.3</surefire.version>
+    <junit.threads>2</junit.threads>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <version>5.13.4</version>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+      <version>5.5.6</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${surefire.version}</version>
+          <configuration>
+            <systemPropertyVariables>
+              <waiter.timeout>10</waiter.timeout>
+
+              <!-- Включаем параллельность -->
+              <junit.jupiter.execution.parallel.enabled>true</junit.jupiter.execution.parallel.enabled>
+
+              <!-- Поведение -->
+              <junit.jupiter.execution.parallel.mode.default>concurrent</junit.jupiter.execution.parallel.mode.default>
+              <junit.jupiter.execution.parallel.mode.classes.default>same_thread</junit.jupiter.execution.parallel.mode.classes.default>
+
+              <!-- Стратегия -->
+              <junit.jupiter.execution.parallel.config.strategy>fixed</junit.jupiter.execution.parallel.config.strategy>
+
+              <!-- КОЛИЧЕСТВО ПОТОКОВ -->
+              <junit.jupiter.execution.parallel.config.fixed.parallelism>
+                ${junit.threads}
+              </junit.jupiter.execution.parallel.config.fixed.parallelism>
+
+              <junit.jupiter.execution.parallel.config.fixed.max-pool-size>
+                ${junit.threads}
+              </junit.jupiter.execution.parallel.config.fixed.max-pool-size>
+            </systemPropertyVariables>
+          </configuration>
+        </plugin>
+    </plugins>
+  </build>
+
+</project>
